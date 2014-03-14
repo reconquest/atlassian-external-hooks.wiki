@@ -16,4 +16,63 @@ Let's see how to configure pre-receive hook.
 
 Executable must be absolute path to file with exec flag is set on the server where Stash is located.
 
-TBD
+Positional arguments will be passed as is, one per line.
+
+Specified executable will be launched from git repository dir, so any git commands are available in hook script.
+
+Also, there are number of environment variables, that will be passed to executable:
+* `STASH_USER_NAME` --- name of the user that invokes a push;
+* `STASH_USER_EMAIL` --- e-mail of that user;
+* `STASH_REPO_NAME` --- repository name, without `.git` part;
+* `STASH_IS_ADMIN` --- either "true" or "false", when user either is repo admin or not.
+
+### Example scripts
+#### Mirror to another git repo
+To make this hook work you need to add ssh public key of the Stash system user to the target repo.
+
+**Type**: Post-receive  
+**Executable**: `git` (must be installed on the Stash server)  
+**Positional arguments**:
+```
+push
+--mirror
+git@github.com:username/repo (any other repo path you want)
+```
+
+#### Simple script, that echoes available parameters
+
+You need to create `/tmp/test-params.sh` file, located on the Stash server, which contains:
+```
+#!/bin/bash
+
+(
+        echo "Script name: $0"
+        echo "Positional arguments: ${@}"
+        echo "STASH_USER_NAME: $STASH_USER_NAME"
+        echo "STASH_USER_EMAIL: $STASH_USER_EMAIL"
+        echo "STASH_REPO_NAME: $STASH_REPO_NAME"
+        echo "STASH_IS_ADMIN: $STASH_IS_ADMIN"
+        while read from_ref to_ref ref_name; do
+                echo "Ref update:"
+                echo " Old value: $from_ref"
+                echo " New value: $to_ref"
+                echo " Ref name:  $ref_name"
+                echo " Diff:"
+                git show $to_ref | sed 's/^/  /'
+        done
+) | tee -a /tmp/test-params.log
+```
+
+Do not forget to run `chmod +x /tmp/test-params.sh`.
+
+**Type**: any  
+**Executable**: `/tmp/test-params.sh`  
+**Positional parameters**:
+```
+pre receive hook (for example)
+```
+
+After this actions are done, you should able to see that hook is working:
+![Result](https://f.cloud.github.com/assets/674812/2418620/5899a58a-ab48-11e3-9deb-4054c917a263.png)
+
+Note, that following output will be produced only when hook is installed as pre-receive. If hook is installed as post-receive hook only way to see it output is to look at `/tmp/test-params.log` file (see script).
