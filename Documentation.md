@@ -76,3 +76,32 @@ After this actions are done, you should able to see that hook is working:
 ![Result](https://f.cloud.github.com/assets/674812/2418620/5899a58a-ab48-11e3-9deb-4054c917a263.png)
 
 Note, that following output will be produced only when hook is installed as pre-receive. If hook is installed as post-receive hook only way to see it output is to look at `/tmp/test-params.log` file (see script).
+
+#### Perform several checks at once
+
+If you want to create a set of hooks, that can be vary on the different repos, you can use following approach.
+
+You need to create `/tmp/test-several-hooks.sh` file, located on the Stash server, which contains:
+
+```
+#!/bin/bash
+
+while read name; do
+        case $name in
+        hook-a)
+                echo Executing hook A
+                ;;
+        hook-b)
+                echo Executing hook B
+                ;;
+        esac
+done
+```
+
+**Type**: any  
+**Executable**: `/tmp/test-several-hooks.sh`  
+**Positional parameters** (any user can specify his own subset of hooks to be applied):
+```
+hook-b
+hook-a
+```
