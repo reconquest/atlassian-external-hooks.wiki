@@ -86,8 +86,8 @@ You need to create `/tmp/test-several-hooks.sh` file, located on the Stash serve
 ```
 #!/bin/bash
 
-while read name; do
-        case $name in
+while [ $1 ]; do
+        case $1 in
         hook-a)
                 echo Executing hook A
                 ;;
@@ -95,6 +95,8 @@ while read name; do
                 echo Executing hook B
                 ;;
         esac
+        
+        shift
 done
 ```
 
