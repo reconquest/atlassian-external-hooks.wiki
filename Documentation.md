@@ -113,3 +113,16 @@ done
 hook-b
 hook-a
 ```
+
+#### Update development site on dev branch update
+To make this hook work you need to add ssh public key of the Stash system user to the target site server.
+
+Then, you should clone source repo to the site server (e.g., in directory `/srv/http/my_cool_site`), checkout dev branch and run site from that directory.
+
+**Type**: Post-receive  
+**Executable**: `ssh`  
+**Positional arguments**:
+```
+username@devsite
+cd /srv/http/my_cool_site && git pull
+```
