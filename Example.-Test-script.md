@@ -27,7 +27,7 @@ Place following script under the the `<stash-home-dir>/external-hooks/test` path
 
 ### Configuration
 
-**Type**: Pre Receive (note: when specifying as post-receive hook it's not possible to see any output) 
+**Type**: Pre Receive (note: when specifying as post-receive hook it's not possible to see any output)  
 **Executable**: `test`  
 **Safe mode**: [v]  
 **Positional arguments**:
