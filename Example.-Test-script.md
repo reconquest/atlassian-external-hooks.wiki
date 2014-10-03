@@ -34,3 +34,6 @@ Place following script under the the `<stash-home-dir>/external-hooks/test` path
 
 1. Any number of test arguments.
 2. ...
+
+After this actions are done, you should able to see that hook is working:
+![Result](https://f.cloud.github.com/assets/674812/2418620/5899a58a-ab48-11e3-9deb-4054c917a263.png)
