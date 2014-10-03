@@ -12,7 +12,9 @@ Let's see how to configure pre-receive hook.
 * absolute path to file with exec flag is set on the server where Stash is located;
 * (only with _safe mode_ on) relative to <stash-home-dir>/external-hooks/;
 
-**Safe mode** can be by non-privileged users for specifying as executable any script that sysadmin will leave in `<stash-home-dir>/external-hooks/` directory. It's highly recommended to use that way of configuring because it will take away burden of configuring each repository manually by sysadmin.
+**Executable** can be set only by Stash system administrator for the security pruposes. However, ordinary Stash users can set executable relative to safe dir if safe mode is enabled.
+
+**Safe mode** can be usedd by non-privileged users for specifying as executable any script that sysadmin will create in `<stash-home-dir>/external-hooks/` directory. It's highly recommended to use that way of configuring because it will take away burden of configuring each repository manually by sysadmin.
 
 **Positional arguments** will be passed to the selected executable as is, one per line. Arguments should be specified _without_ any quotes.
 
