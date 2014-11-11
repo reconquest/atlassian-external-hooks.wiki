@@ -1,3 +1,7 @@
+### Note
+**For mirroring to gihub using public/private key pair (deploy keys), see
+https://github.com/s-kostyaev/stash-mirror-with-key**
+
 ### Script
 
 Place following script under the the `<stash-home-dir>/external-hooks/mirror-github` path:
