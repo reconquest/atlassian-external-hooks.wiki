@@ -20,7 +20,7 @@ Place following script under the the `<stash-home-dir>/external-hooks/test` path
                 echo " New value: $to_ref"
                 echo " Ref name:  $ref_name"
                 echo " Diff:"
-                git diff $from_ref $to_ref | sed 's/^/  /'
+                git show $from_ref..$to_ref | sed 's/^/  /'
         done
 ) | tee -a /tmp/external-hooks-test.log
 ```
