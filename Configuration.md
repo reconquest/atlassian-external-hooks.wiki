@@ -28,4 +28,5 @@ Also, there are number of environment variables, that will be passed to executab
 * `STASH_PROJECT_NAME` --- human-readable name of the project repository belongs to;
 * `STASH_PROJECT_KEY` --- project key for the repository;
 * `STASH_BASE_URL` --- base URL where Stash instance is hosted;
-* `STASH_REPO_CLONE_URL` --- URL which can be used for cloning repo (https or git);
+* `STASH_REPO_CLONE_SSH` --- SSH URL which can be used for cloning repo;
+* `STASH_REPO_CLONE_HTTP` --- same, but for HTTP;
