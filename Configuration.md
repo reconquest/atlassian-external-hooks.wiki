@@ -25,3 +25,7 @@ Also, there are number of environment variables, that will be passed to executab
 * `STASH_USER_EMAIL` --- e-mail of that user;
 * `STASH_REPO_NAME` --- repository name, without `.git` part;
 * `STASH_IS_ADMIN` --- either "true" or "false", when user either is repo admin or not.
+* `STASH_PROJECT_NAME` --- human-readable name of the project repository belongs to;
+* `STASH_PROJECT_KEY` --- project key for the repository;
+* `STASH_BASE_URL` --- base URL where Stash instance is hosted;
+* `STASH_REPO_CLONE_URL` --- URL which can be used for cloning repo (https or git);
