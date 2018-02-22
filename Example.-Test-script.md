@@ -23,6 +23,8 @@ Place following script under the the `<stash-home-dir>/external-hooks/test` path
                 git show $from_ref..$to_ref | sed 's/^/  /'
         done
 ) | tee -a /tmp/external-hooks-test.log
+
+exit 1
 ```
 
 ### Configuration
