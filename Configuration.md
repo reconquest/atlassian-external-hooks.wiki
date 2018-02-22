@@ -12,10 +12,14 @@ any output produced by post-receive hook **will be silently ignored**. If you
 want to keep output of post-receive hook, redirect it to the file on server
 (see examples below).
 
-MergeCheck- hook runs every time when somebody visits a pull request page.
-
 **NOTE**: User that pushes changes to repository receives output of a hook only if
 hook exited with non-zero exit code.
+
+MergeCheck- hook runs every time when somebody visits a pull request page, if
+hook exists with non-zero exit code user will be not able to merge pull request
+and will see a message from external hook that served check.
+
+![Merge Check Hooks Message](https://i.imgur.com/B3BOSVw.png)
 
 Let's see how to configure pre-receive hook.
 
