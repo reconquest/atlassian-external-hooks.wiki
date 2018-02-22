@@ -1,8 +1,21 @@
-After installation you should see two entries available on the Settings/Hooks page in the repository configuration management.
+After installation you should see two entries available on the Workflow/Hooks
+page in the repository configuration management.
 
-![Two entries](https://f.cloud.github.com/assets/674812/2409154/01fbc004-aaa9-11e3-904a-50ba310c3dfa.png)
+![Pre and Post Hooks](https://i.imgur.com/tIqOecb.png)
 
-Pre- and post-receive hooks here are not differs much, but keep in mind, that any output produced by post-receive hook **will be silently ignored**. If you want to keep output of post-receive hook, redirect it to the file on server (see examples below).
+And one entry available on the Pull Requests/Merge checks
+
+![Merge Check Hook](https://i.imgur.com/3UjLYxB.png)
+
+Pre- and post-receive hooks here are not differs much, but keep in mind, that
+any output produced by post-receive hook **will be silently ignored**. If you
+want to keep output of post-receive hook, redirect it to the file on server
+(see examples below).
+
+MergeCheck- hook runs every time when somebody visits a pull request page.
+
+**NOTE**: User that pushes changes to repository receives output of a hook only if
+hook exited with non-zero exit code.
 
 Let's see how to configure pre-receive hook.
 
@@ -25,6 +38,13 @@ Also, there are number of environment variables, that will be passed to executab
 * `STASH_USER_EMAIL` --- e-mail of that user;
 * `STASH_REPO_NAME` --- repository name, without `.git` part;
 * `STASH_IS_ADMIN` --- either "true" or "false", when user either is repo admin or not.
+* `STASH_IS_WRITE` --- either "true" or "false", when user either has
+    permissions to write or not.
+* `STASH_IS_DIRECT_ADMIN` --- either "true" or "false", when user either granted repo admin permissions or not.
+* `STASH_IS_DIRECT_WRITE` --- either "true" or "false", when user either has
+    granted permissions to write or not.
+* `STASH_REPO_IS_FORK` --- either "true" or "false", when repo either 
+    is a fork or not.
 * `STASH_PROJECT_NAME` --- human-readable name of the project repository belongs to;
 * `STASH_PROJECT_KEY` --- project key for the repository;
 * `STASH_BASE_URL` --- base URL where Stash instance is hosted;
